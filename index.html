@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NightScout NJ</title>
+  <meta name="theme-color" content="#0c1220" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <style>
+    :root{
+      --bg:#08101d;
+      --panel:#0f1729;
+      --panel2:#121d33;
+      --text:#eef3ff;
+      --muted:#a7b6d6;
+      --accent:#54b8ff;
+      --accent2:#9d6bff;
+      --good:#33d39b;
+      --warn:#ffc857;
+      --danger:#ff6f7d;
+      --chip:#18243e;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 18px 42px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#08101d 0%,#0c1325 60%,#10182d 100%);color:var(--text)}
+    .app{max-width:430px;margin:0 auto;min-height:100vh;padding:18px 16px 28px}
+    .top{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:14px;background:radial-gradient(circle at 30% 30%,#7fd0ff, #3f7cff 45%, #8f5cff 100%);box-shadow:0 10px 24px rgba(63,124,255,.4)}
+    h1{font-size:27px;line-height:1.05;margin:0}
+    .sub{color:var(--muted);font-size:13px;margin-top:3px}
+    .location{padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;color:var(--muted);border:1px solid var(--border)}
+    .hero{margin-top:18px;background:linear-gradient(135deg,rgba(84,184,255,.18),rgba(157,107,255,.16));border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:26px;box-shadow:var(--shadow)}
+    .hero-title{font-size:24px;font-weight:800;line-height:1.05;margin:0 0 8px}
+    .hero p{margin:0;color:#d7e4ff;font-size:14px;line-height:1.45}
+    .search{margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:12px 14px;border-radius:18px}
+    .search input{flex:1;background:none;border:0;color:var(--text);font-size:15px;outline:none}
+    .section-title{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;font-weight:700}
+    .chips{display:flex;gap:9px;overflow:auto;padding-bottom:4px}
+    .chip{white-space:nowrap;padding:11px 14px;background:var(--chip);border:1px solid var(--border);border-radius:16px;color:var(--text);font-size:13px;cursor:pointer}
+    .chip.active{background:linear-gradient(135deg,rgba(84,184,255,.24),rgba(157,107,255,.24));border-color:rgba(132,194,255,.4)}
+    .spotlight{margin-top:18px;background:linear-gradient(135deg,#15233e,#0f1830);border-radius:24px;padding:18px;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .spotlight .label{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(51,211,155,.15);color:#8df0c8;font-size:12px;font-weight:700}
+    .spotlight h2{margin:10px 0 6px;font-size:23px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .meta span{font-size:12px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:#d7e4ff}
+    .cards{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+    .card{background:linear-gradient(180deg,#0f1729,#0d1527);border:1px solid var(--border);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
+    .row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .name{font-size:21px;font-weight:800;margin:0}
+    .town{font-size:13px;color:var(--muted);margin-top:4px}
+    .status{padding:7px 10px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid transparent}
+    .open{background:rgba(51,211,155,.12);color:#8cf0c7;border-color:rgba(51,211,155,.25)}
+    .closed{background:rgba(255,111,125,.12);color:#ff9ca5;border-color:rgba(255,111,125,.25)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .info{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:12px;border-radius:16px}
+    .info .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .info .v{font-size:13px;margin-top:5px;line-height:1.35}
+    .desc{margin-top:14px;color:#d9e5ff;font-size:14px;line-height:1.45}
+    .card-actions{display:flex;gap:10px;margin-top:15px}
+    .btn{flex:1;border:none;border-radius:16px;padding:13px 14px;font-size:14px;font-weight:700;cursor:pointer}
+    .primary{background:linear-gradient(135deg,#54b8ff,#8e6bff);color:white}
+    .secondary{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border)}
+    .footer-note{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.45}
+    .nav{position:sticky;bottom:0;margin-top:20px;background:rgba(10,16,29,.78);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:22px;padding:12px 10px;display:flex;justify-content:space-around}
+    .nav div{text-align:center;font-size:11px;color:var(--muted)}
+    .nav strong{display:block;color:var(--text);font-size:12px;margin-bottom:4px}
+    a{color:#9bd5ff;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>NightScout NJ</h1>
+          <div class="sub">Find the right crowd before you leave the house.</div>
+        </div>
+      </div>
+      <div class="location">New Jersey</div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-title">Tonight made simple.</div>
+      <p>See the best night, crowd age, specials, live music, DJs, and whether a venue is still open — all in one place.</p>
+      <div class="search"><span style="margin-right:8px">🔎</span><input id="search" placeholder="Search Hoboken, Montclair, older crowd, live music…"></div>
+    </div>
+
+    <div class="section-title">Tonight filters</div>
+    <div class="chips" id="dayChips"></div>
+    <div class="chips" id="ageChips" style="margin-top:10px"></div>
+    <div class="chips" id="featureChips" style="margin-top:10px"></div>
+
+    <div class="spotlight" id="spotlight"></div>
+
+    <div class="section-title">Venue matches</div>
+    <div class="cards" id="cards"></div>
+
+    <div class="footer-note">
+      Test build for iPhone. To install: open the hosted app in Safari, tap Share, then <strong>Add to Home Screen</strong>.
+    </div>
+
+    <div class="nav">
+      <div><strong>Tonight</strong>Best picks</div>
+      <div><strong>Towns</strong>Explore NJ</div>
+      <div><strong>Saved</strong>Keep favorites</div>
+      <div><strong>Updates</strong>Closures & changes</div>
+    </div>
+  </div>
+
+  <script>
+    const venues = [
+      {
+        name:'Grand Vin', town:'Hoboken', address:'500 Grand St, Hoboken, NJ 07030', phone:'(201) 714-9463', best:['Tuesday','Wednesday','Thursday','Friday','Saturday'], age:'35–55+', specials:'Happy hour 5–7 PM • draft beer and wine specials', music:'Live music most Tue–Sat nights', status:'Open', tags:['mature','live music','date night','wine'], desc:'One of the safest picks in Hoboken for a grown-up crowd, especially on weeknights and early weekends.'
+      },
+      {
+        name:'10th & Willow', town:'Hoboken', address:'935 Willow Ave, Hoboken, NJ 07030', phone:'(201) 653-8844', best:['Monday','Wednesday','Thursday'], age:'35–50+', specials:'Happy hour 4–7 PM • wings Monday • Taco Tini Thursday', music:'Trivia and neighborhood bar energy', status:'Open', tags:['mature','sports bar','specials'], desc:'Neighborhood bar that feels more adult than the Washington Street party spots.'
+      },
+      {
+        name:'Elysian Cafe', town:'Hoboken', address:'1001 Washington St, Hoboken, NJ 07030', phone:'(201) 798-5898', best:['Friday','Saturday','Sunday'], age:'35–60+', specials:'Dinner and cocktails • no heavy party promotion', music:'Occasional acoustic / jazz-style events', status:'Open', tags:['mature','quiet','date night'], desc:'Historic bistro feel with one of the more refined crowds in town.'
+      },
+      {
+        name:'Finnegan’s Pub', town:'Hoboken', address:'734 Willow Ave, Hoboken, NJ 07030', phone:'(201) 217-1111', best:['Thursday','Friday','Saturday'], age:'30–50+', specials:'Specials vary by night', music:'Live bands most Thu–Sat', status:'Open', tags:['live music','irish pub','bands'], desc:'Better fit for people who want real music and a mixed adult crowd instead of a DJ-only party room.'
+      },
+      {
+        name:'The Highlawn', town:'West Orange', address:'1 Crest Dr, West Orange, NJ 07052', phone:'(973) 731-3463', best:['Tuesday','Wednesday','Thursday','Friday','Saturday'], age:'35–60+', specials:'Social Hour 4–6 PM', music:'Lounge entertainment on select nights', status:'Open', tags:['upscale','mature','views'], desc:'Upscale lounge and bar with scenic views and a much more mature crowd.'
+      },
+      {
+        name:'Bar Franco', town:'Montclair', address:'5 Church St, Montclair, NJ 07042', phone:'(973) 233-0350', best:['Friday','Saturday'], age:'25–45+', specials:'Half-price cocktails Mon–Fri 5–6 PM', music:'Lounge-style playlist; events vary', status:'Open', tags:['cocktails','date night','stylish'], desc:'Stylish cocktail lounge with a sharper dressed crowd and better conversation vibe.'
+      },
+      {
+        name:'Wicked Wolf', town:'Hoboken', address:'120 Sinatra Dr, Hoboken, NJ 07030', phone:'', best:['—'], age:'22–32', specials:'Closed venue', music:'Closed venue', status:'Closed', tags:['closed'], desc:'Marked closed so users do not waste a trip. Keep this kind of venue in the app for closure tracking.'
+      }
+    ];
+
+    const dayOptions = ['Tonight','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const ageOptions = ['All crowds','30+','40+'];
+    const featureOptions = ['Live music','DJ','Specials','Mature crowd','Upscale','Closed tracker'];
+
+    const state = { day:'Tonight', age:'All crowds', feature:'Mature crowd', query:'' };
+    const todayMap = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const actualToday = todayMap[new Date().getDay()];
+
+    function makeChips(el, options, key){
+      el.innerHTML = '';
+      options.forEach(opt=>{
+        const b=document.createElement('button');
+        b.className='chip'+(state[key]===opt?' active':'');
+        b.textContent=opt;
+        b.onclick=()=>{state[key]=opt; render();};
+        el.appendChild(b);
+      })
+    }
+
+    function matches(v){
+      const day = state.day === 'Tonight' ? actualToday : state.day;
+      if(state.day !== 'Tonight' && !v.best.includes(day) && state.feature !== 'Closed tracker') return false;
+      if(state.age === '30+' && !(/30|35|40|50|60/.test(v.age))) return false;
+      if(state.age === '40+' && !(/40|50|60/.test(v.age))) return false;
+      if(state.feature === 'Live music' && !/live music|bands|acoustic|jazz/i.test(v.music + ' ' + v.tags.join(' '))) return false;
+      if(state.feature === 'DJ' && !/dj/i.test(v.music + ' ' + v.tags.join(' '))) return false;
+      if(state.feature === 'Specials' && !/happy hour|special|wings|taco|cocktails/i.test(v.specials)) return false;
+      if(state.feature === 'Mature crowd' && !(/35|40|50|60/.test(v.age) || /mature/i.test(v.tags.join(' ')))) return false;
+      if(state.feature === 'Upscale' && !/upscale|stylish|wine|views/i.test(v.tags.join(' ')+ ' ' + v.desc)) return false;
+      if(state.feature === 'Closed tracker' && v.status !== 'Closed') return false;
+      const q = state.query.trim().toLowerCase();
+      if(q){
+        const blob = `${v.name} ${v.town} ${v.address} ${v.age} ${v.specials} ${v.music} ${v.desc} ${v.tags.join(' ')}`.toLowerCase();
+        if(!blob.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function render(){
+      makeChips(document.getElementById('dayChips'), dayOptions, 'day');
+      makeChips(document.getElementById('ageChips'), ageOptions, 'age');
+      makeChips(document.getElementById('featureChips'), featureOptions, 'feature');
+
+      const items = venues.filter(matches).sort((a,b)=> (a.status==='Closed') - (b.status==='Closed'));
+      const spot = items[0] || venues[0];
+      document.getElementById('spotlight').innerHTML = `
+        <div class="label">${state.day === 'Tonight' ? 'Top tonight pick' : 'Best match'}</div>
+        <h2>${spot.name}</h2>
+        <div style="color:var(--muted);font-size:14px">${spot.town} • ${spot.address}</div>
+        <div class="meta">
+          <span>Best nights: ${spot.best.join(', ')}</span>
+          <span>Crowd: ${spot.age}</span>
+          <span>${spot.status}</span>
+        </div>
+        <p style="margin:12px 0 0;color:#e2ebff;line-height:1.45">${spot.desc}</p>
+      `;
+
+      const cards = document.getElementById('cards');
+      cards.innerHTML = items.map(v => `
+        <div class="card">
+          <div class="row">
+            <div>
+              <div class="name">${v.name}</div>
+              <div class="town">${v.town} • ${v.address}</div>
+            </div>
+            <div class="status ${v.status==='Open'?'open':'closed'}">${v.status}</div>
+          </div>
+          <div class="grid">
+            <div class="info"><div class="k">Best nights</div><div class="v">${v.best.join(', ')}</div></div>
+            <div class="info"><div class="k">Crowd age</div><div class="v">${v.age}</div></div>
+            <div class="info"><div class="k">Specials</div><div class="v">${v.specials}</div></div>
+            <div class="info"><div class="k">Music</div><div class="v">${v.music}</div></div>
+          </div>
+          <div class="desc">${v.desc}</div>
+          <div class="card-actions">
+            <button class="btn primary" onclick="alert('Phone: ${v.phone || 'Not listed in this test build'}')">Call venue</button>
+            <button class="btn secondary" onclick="alert('Saved in concept mode for testing')">Save</button>
+          </div>
+        </div>
+      `).join('') || `<div class="card"><div class="name">No matches yet</div><div class="desc">Try another town, age filter, or night.</div></div>`;
+    }
+
+    document.getElementById('search').addEventListener('input', e=>{state.query=e.target.value; render();});
+    render();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
